@@ -2,9 +2,9 @@
 ## Purpose
 
 We want to have a software system that helps logisticians building tours. Tours consist of items that should be delivered to adresses. The truckers will see their tours on their mobile phones and will mark each item as delivered or not delivered. The system will also keep track of the time each tour has taken.
-
+   
 ##Stakeholders
-
+   
 ### Logisticians
 
 **What do they need to do?**   
