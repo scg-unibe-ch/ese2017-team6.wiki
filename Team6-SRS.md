@@ -71,7 +71,9 @@ The driver accesses the application mostly via a mobile device. He executes a ro
 * The trucker sees on the ongoing route all items that belong to that route and he can press „delivered“ or „not delivered“ for each item. Depending on his choice the status of the items change from „on route“ to delivered or to „not delivered“. In the „not delivered“ case the item shows up again when a logistician is going to create a new route.
 * When all items on the route list have been either „delivered“ or „not delivered“ the trucker can press „route done“. This saves the current time (so that we can compute how long the route took). Moreover the route changes from „ongoing“ to „done“.
    
-![UITrucker](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UImanageTruckers.jpg)
+![AddDriver](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UIAddDriver.jpg)
+![UIManageDrivers](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UImanageTruckers.jpg)
+![UIDriver](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UIdriver.jpg)
   
 ## Nonfunctional requirements
 Platform: The application should run on a server an be accessible from the internet. Some stakeholders might access the application from a mobile device. A responsive design might be needed.
