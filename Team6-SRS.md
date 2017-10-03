@@ -42,13 +42,34 @@ The System will be a client-server application, the most common browsers as chro
 # Overall description
 
 ## Use cases
+   
 ![UseCase](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/delivyZustaende.jpg)
 ## Actor characteristics
+  
+### Logistician
+Works on a desktop computer, he has an overview of the pending orders, schedules deliveries and assembles routes. He sees the route statistics.
+### Driver
+The driver accesses the application mostly via a mobile device. He executes a route and sees every delivery and its items. He finishes each delivery on the route by clicking "delivered" or not "delivered/declined" 
 
 # Specific requirements
 
 ## Functional requirements
-
+### Items:
+*The logisticians create items (Task: Create new item) which consist of a Name and a delivery address. After an item is created it belongs to the items that should be delivered (has status “not delivered”. Items can only be deleted if they were not delivered yet (if they have status “not delivered”).
+*Items have the status „delivered“, „on route“, „not delivered“. After creation the have the status „not delivered“. Once they are assigned to a route they get the status „on route“. Depending on whether the trucker is able to deliver the change to „delivered“ or again to „not delivered“.
+   
+### Trucker:
+*A Trucker is created by the logistician  (Task: Manage truckers) and only consists of a name. Truckers can be deleted, so that they do not longer show up in the route creation.
+   
+### Creation and administration of Routes:
+*A route is created by the logistician (Task: Create new route). The logistician first selects a Trucker from the trucker list and afterwards selects one or more items with the status „not delivered“. During the creation of a route he gives also an amount of time that he expects the route to take. The items which are assigned to a route get the status „on route“.
+*Routes have three status: „not startet“, „ongoing“, „done“. Only routes with the status „not started“ can be deleted or manipulated. If a route is deleted all items in that route will change the status from „on route“ to „not delivered“.
+*The logistician can access a list with all routes (Task: Show routes) where he sees the Trucker, the expected time and the effective time the route took. By clicking on a route he can see the items which are in the route. Only routes with the status „not startet“ can be deleted or manipulated.
+   
+### Execution of routes:
+* A tracker can select route (Task: Execute route) with the status „not startet“ and start the route. The starting time of the route is registered and the route gets the status „ongoing“.
+* The trucker sees on the ongoing route all items that belong to that route and he can press „delivered“ or „not delivered“ for each item. Depending on his choice the status of the items change from „on route“ to delivered or to „not delivered“. In the „not delivered“ case the item shows up again when a logistician is going to create a new route.
+* When all items on the route list have been either „delivered“ or „not delivered“ the trucker can press „route done“. This saves the current time (so that we can compute how long the route took). Moreover the route changes from „ongoing“ to „done“.
 ## Nonfunctional requirements
 
 # Open Questions:
