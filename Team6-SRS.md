@@ -37,8 +37,8 @@ Finances the software. Want to manage the same workload with less logisticians.
 * Tour: Connect multiple deliveries, starts and ends at the company. A tour starts when the truck leaves the company and finishes when the truck has finished every delivery, returns to the company and measured its time.
 * Truck: Is driven by a driver and makes tour. Contains several deliveries.
 
-##System Overview
-The System will be a server based application, the server does 
+## System Overview
+The System will be a client-server application, the most common browsers as chrome and firefox will act as clients. The application follows a MVC architekture. At least one part of the application will be a responsive webpage to be usable on a mobile device.
 
 # Open Questions:
 * Should it be possible to split an order into multiple deliveries?
