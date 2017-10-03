@@ -1,11 +1,10 @@
 # 1. Introduction
-## Purpose
 
+## Purpose
 We want to have a software system that helps logisticians building tours. Tours consist of items that should be delivered to addresses. The truckers will see their tours on their mobile phones and will mark each item as delivered or not delivered. The system will also keep track of the time each tour has taken.
    
 ## Stakeholders
 ### Logisticians 
-
 **What do they need to do?**   
 They prepare the tours for the truckers. They decide which truck is going to deliver which item. They give the Truckers a list with the items the truckers should deliver and with the address of the customers.
   
@@ -39,6 +38,18 @@ Finances the software. Want to manage the same workload with less logisticians.
 
 ## System Overview
 The System will be a client-server application, the most common browsers as chrome and firefox will act as clients. The application follows a MVC architekture. At least one part of the application will be a responsive webpage to be usable on a mobile device.
+
+# Overall description
+
+## Use cases
+
+## Actor characteristics
+
+# Specific requirements
+
+## Functional requirements
+
+## Nonfunctional requirements
 
 # Open Questions:
 * Should it be possible to split an order into multiple deliveries?
