@@ -30,7 +30,7 @@ They receive the deliveries.
 Finances the software. Want to manage the same workload with less logisticians.
 
 ## Definitions
-* Items: An physical object with should be delivered to a customer.
+* Items: An physical object which should be delivered to a customer.
 * Order: Results in a delivery. Contains items.
 * Delivery: Created by a logisticans from an order. If mostly part of a tour and is shown as a tour-node, a driver finishes a delivery by reaching the address and marking the delivery. A finished delivery can be successful or unsuccessful. If unsuccessful a logistician should reassign the delivery to another tour.
 * Tour: Connect multiple deliveries, starts and ends at the company. A tour starts when the truck leaves the company and finishes when the truck has finished every delivery, returns to the company and measured its time.
@@ -87,6 +87,7 @@ Security Concerns: Every user should have a secure login, the data should only b
 * How do you load the truck, are the items stacked or free accessible?
 * Do you need to know the order history of a customer? Do you need a customer relationship plugin?
 * Should the driver see the delivery address on his user interface?
-* How do you create your orders? How does a order look like? 
+* How do you create your orders? How does a order look like? Who creates them?
+* How should the software be able to propose tours: Is it enough if we store the adresses in the first place?
 * Who is person who monitors the tours?
 * Does the driver need a offline capability? 
