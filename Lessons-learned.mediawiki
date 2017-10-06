@@ -1,0 +1,4 @@
+* auxilary packages have to be below the origin package, not on the same level
+* ch.ese.Team6
+** controllers
+** models 
