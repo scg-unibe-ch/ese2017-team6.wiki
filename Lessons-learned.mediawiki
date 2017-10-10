@@ -2,3 +2,5 @@
 * ch.ese.Team6
 ** controllers
 ** models 
+
+* Database objets can't have complicated objects. Store only Strings, chars and numbers
