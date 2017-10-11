@@ -30,11 +30,11 @@ They receive the deliveries.
 Finances the software. Want to manage the same workload with less logisticians.
 
 ## Definitions
-* Items: An physical object which should be delivered to a customer.
-* Order: Results in a delivery. Contains items.
-* Delivery: Created by a logisticans from an order. If mostly part of a tour and is shown as a tour-node, a driver finishes a delivery by reaching the address and marking the delivery. A finished delivery can be successful or unsuccessful. If unsuccessful a logistician should reassign the delivery to another tour.
-* Tour: Connect multiple deliveries, starts and ends at the company. A tour starts when the truck leaves the company and finishes when the truck has finished every delivery, returns to the company and measured its time.
-* Truck: Is driven by a driver and makes tour. Contains several deliveries.
+* OrderItem: An physical object which should be delivered to a customer. Consists of an Item, a Order and a tour. Has one of the following status: open, shedueld, delivered.
+* Item: Object that can be theoretically delivered to a customer. Item has a space that it uses in the truck.
+* Order: Contains items a customer ad a adress.
+* Tour: Contains several OrderItems, starts and ends at the company. A tour starts when the truck leaves the company and finishes when the truck has finished every delivery, returns to the company and measured its time.
+* Truck: Is driven by a driver and makes tour. Contains several OrderItems. A truck has a capacity.
 
 ## System Overview
 The System will be a client-server application, the most common browsers as chrome and firefox will act as clients. The application follows a MVC architekture. At least one part of the application will be a responsive webpage to be usable on a mobile device.
@@ -55,15 +55,16 @@ The driver accesses the application mostly via a mobile device. He executes a ro
 
 ## Functional requirements
 ### Items:
-* The logisticians create items (Task: Create new item) which consist of a Name and a delivery address. After an item is created it belongs to the items that should be delivered (has status “not delivered”. Items can only be deleted if they were not delivered yet (if they have status “not delivered”).
-* Items have the status „delivered“, „on route“, „not delivered“. After creation the have the status „not delivered“. Once they are assigned to a route they get the status „on route“. Depending on whether the trucker is able to deliver the change to „delivered“ or again to „not delivered“.
+* The logisticians creates Orders(Task: Create new Order) which consist of a Client and a delivery address and several OrderItems. After an item is created it belongs to the items that should be delivered (has status “open”. OrderItems can only be deleted if they were not delivered yet (if they have status “not delivered”).
+* OrderItems have the status „delivered“, „scheduled“, „open“. After creation the have the status „open“. Once they are assigned to a route they get the status „scheduled“. Depending on whether the trucker is able to deliver the change to „delivered“ or again to „open“.
    
 ### Trucker:
 * A Trucker is created by the logistician  (Task: Manage truckers) and only consists of a name. Truckers can be deleted, so that they do not longer show up in the route creation.
+* In a first step a Trucker is assigned to a truck and allways drives the same truck. 
    
 ### Creation and administration of Routes:
-* A route is created by the logistician (Task: Create new route). The logistician first selects a Trucker from the trucker list and afterwards selects one or more items with the status „not delivered“. During the creation of a route he gives also an amount of time that he expects the route to take. The items which are assigned to a route get the status „on route“.
-* Routes have three status: „not startet“, „ongoing“, „done“. Only routes with the status „not started“ can be deleted or manipulated. If a route is deleted all items in that route will change the status from „on route“ to „not delivered“.
+* A route is created by the logistician (Task: Create new route). The logistician first selects a Trucker from the trucker list and afterwards selects one or more OrderItems with the status „open“. During the creation of a route he gives also an amount of time that he expects the route to take. The items which are assigned to a route get the status „schedueled“.
+* Routes have three status: „not startet“, „ongoing“, „done“. Only routes with the status „not started“ can be deleted or manipulated. If a route is deleted all OrderItems in that route will change the status from „scheduled“ to „not delivered“.
 * The logistician can access a list with all routes (Task: Show routes) where he sees the Trucker, the expected time and the effective time the route took. By clicking on a route he can see the items which are in the route. Only routes with the status „not startet“ can be deleted or manipulated.
    
 ### Execution of routes:
@@ -81,13 +82,14 @@ Database and language: MySQL and JAVA
 Security Concerns: Every user should have a secure login, the data should only be accessible when logged in. 
 
 # Open Questions:
-* Should it be possible to split an order into multiple deliveries?
-* Should it be possible to group multiple orders into one delivery?
-* How do you find out when a truck is full?
-* How do you load the truck, are the items stacked or free accessible?
-* Do you need to know the order history of a customer? Do you need a customer relationship plugin?
-* Should the driver see the delivery address on his user interface?
-* How do you create your orders? How does a order look like? Who creates them?
+* Should it be possible to split an order into multiple deliveries? Is possible from our implementation since a tour consists of OrderItems and the OrderItems can come from different orders.
+* Should it be possible to group multiple orders into one delivery? Is possible from our implementation since a tour consists of OrderItems and the OrderItems can come from different orders.
+* We do not need an inventory in the first place.
+* How do you find out when a truck is full? Each truck has a capacity. They have small and large trucks. Each item has the same size in a first step.
+* How do you load the truck, are the items stacked or free accessible? free accessible, we do not have to take this into account. 
+* Do you need to know the order history of a customer? Do you need a customer relationship plugin? Maybe the customer could get an e-mail or SMS when a OrderItem is going to be delivered.
+* Should the driver see the delivery address on his user interface? 
+* How do you create your orders? How does a order look like? Who creates them? They consist of large machines. They come in in different ways like Fax, e-mail, Phone. We can assume the logistician translates them into the System.
 * How should the software be able to propose tours: Is it enough if we store the adresses in the first place?
 * Who is person who monitors the tours?
-* Does the driver need a offline capability? 
+* Does the driver need a offline capability? Not needed. Homepage is enough.
