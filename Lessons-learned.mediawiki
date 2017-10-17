@@ -3,4 +3,5 @@
 ** controllers
 ** models 
 
-* Database objets can't have complicated objects. Store only Strings, chars and numbers
+* Database objects can't have complicated objects. Store only Strings, chars and numbers
+** Database objects can have complicated objects according to this https://www.developer.com/java/data/how-to-implement-database-relationship-in-hibernate.html
