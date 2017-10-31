@@ -14,6 +14,6 @@ _Get /jobs and expect a list of jobs._
 * Reason: `List <> listAllJobs()`  doesn't work with CrudRepository, try using JpaRepository 'findAll()'
 
 # Test Case: Set the amount of a Position equal to a date.
-_ Go to the form for creating a new order (/orderForm) and introduce a date (10/02/2017) in the Menge field. This is accepted and stored into the database._
+_Go to the form for creating a new order (/orderForm) and introduce a date (10/02/2017) in the Menge field. This is accepted and stored into the database._
 * Fails: Should only accept positive integers 
 * Reason: Use  `<input type="number" name="quantity" min="1">` in the html file. Moreover you should not save the amount as String but as int in the class ProductOrder.
