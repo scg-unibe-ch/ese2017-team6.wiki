@@ -16,4 +16,5 @@ _Get /jobs and expect a list of jobs._
 # Test Case: Set the amount of a Position equal to a date.
 _Go to the form for creating a new order (/orderForm) and introduce a date (10/02/2017) in the Menge field. This is accepted and stored into the database._
 * Fails: Should only accept positive integers 
-* Reason: Use  `<input type="number" name="quantity" min="1">` in the html file. Moreover you should not save the amount as String but as int in the class ProductOrder.
+* Reason: You should not save the amount as String but as int in the class ProductOrder. 
+* Apparently, the bug only appears when using Internet Explorer, but anyways you should not be able to store an arbitrary String as amount in the database.
