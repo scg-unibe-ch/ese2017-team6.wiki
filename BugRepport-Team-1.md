@@ -12,3 +12,8 @@ _Get /jobs and expect a list of jobs._
 * Fails, `java.lang.NullPointerException: null
 	at hello.MainController.listProductOrders(MainController.java:34) ~[classes/:na]`
 * Reason: `List <> listAllJobs()`  doesn't work with CrudRepository, try using JpaRepository 'findAll()'
+
+# Test Case: Set the amount of a Position equal to a date.
+_ When creating a new order (/orderForm) we may introduce in the field Menge a date (10/02/2017). This is accepted and stored into the database.
+* Fails: Should only accept positive integers 
+* Reason: Use  <input type="number" name="quantity" min="1"> in the html file. Moreover you should not save the amount as String but as int in the class ProductOrder.
