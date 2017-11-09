@@ -1,7 +1,7 @@
 1. example for head, list and href-button: templates/address/addressIndex:
-<!DOCTYPE HTML>
+`<!DOCTYPE HTML>
 <html xmlns:th="http://www.thymeleaf.org">
-**<head lang="en" th:replace="fragments/head :: head"> </head>**
+<head lang="en" th:replace="fragments/head :: head"> </head>
 	<body>
 		**<div lang="en" th:replace="fragments/header :: header"> </div>**
 		**<div class="container">**
@@ -33,7 +33,7 @@
 		**<a href ="/address/add" class="btn btn-primary" role="button">create new address</a>**
 		</div>
 	</body>
-</html>
+</html>`
 
 2. example for submit and reset buttons:
 **        <input type="submit" class="btn btn-primary" value="submit"/>**
