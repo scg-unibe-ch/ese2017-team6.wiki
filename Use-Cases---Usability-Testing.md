@@ -39,7 +39,7 @@ Please create a new article in the database with the following parameters:
 - Weight: 1
 
 # 5) Create a new order
-You get a call from the customer Nightweel (already in the database, since it was on the Excel sheet).
+You get a call from the customer Nightweel from Russia (already in the database, since it was on the Excel sheet).
 Nightweel heared about the new book you are selling and orders 5 Books. Moreover it orders the article XKG-S-596 (already in the database, since it was on the Excel sheet).  
 
 Please create a new order with the following parameters:
@@ -59,4 +59,7 @@ Please create a new Route with the following parameters:
 - Truck: Mercedes S
 ## 6b)
 Please assign the order you created in step 5 to the route you created in step 6a)
+
+# 7) Show the route on map
+Show the route you crated in step 6) on the map.
 
