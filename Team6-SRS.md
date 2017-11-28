@@ -68,9 +68,9 @@ The driver accesses the application mostly via a mobile device. He executes a ro
 * The logistician can access a list with all routes (Task: Show routes) where he sees the Trucker, the expected time and the effective time the route took. By clicking on a route he can see the items which are in the route. Only routes with the status „not startet“ can be deleted or manipulated.
    
 ### Execution of routes:
-* A tracker can select route (Task: Execute route) with the status „not startet“ and start the route. The starting time of the route is registered and the route gets the status „ongoing“.
-* The trucker sees on the ongoing route all items that belong to that route and he can press „delivered“ or „not delivered“ for each item. Depending on his choice the status of the items change from „on route“ to delivered or to „not delivered“. In the „not delivered“ case the item shows up again when a logistician is going to create a new route.
-* When all items on the route list have been either „delivered“ or „not delivered“ the trucker can press „route done“. This saves the current time (so that we can compute how long the route took). Moreover the route changes from „ongoing“ to „done“.
+* A driver can select to view the route on the map(Task: Show route on map) with the status „not startet“ and can there start the route. The starting time of the route is registered and the route gets the status „ongoing“.
+* The driver sees on the ongoing routethe next delivery that he has to execute. He can press „accept delivery“ or „reject delivery“ for each delivery. Depending on his choice the status of the items change from „on route“ to "finished" or to „not delivered“. In the „not delivered“ case the item shows up again when a logistician is going to create a new route.
+* The Route changes itßs status to done, when the driver finished the route (even if he rejected deliveries).
    
 ![AddDriver](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UIAddDriver.jpg)
 ![UIManageDrivers](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UImanageTruckers.jpg)
