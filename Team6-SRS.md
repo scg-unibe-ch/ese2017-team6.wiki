@@ -22,6 +22,8 @@ They deliver articles/items to a customer by driving a truck on a tour.
 * They should see their scheduled tours for the next few days on a mobile device.
 * They should be able to mark deliveries as successful or unsuccessful on place.
 * They should measure the amount of time it took them to finish a tour.
+* They should be able to start and end a tour.
+* They should see their route on a map.
 
 ### Customers
 They receive the deliveries. 
@@ -32,8 +34,8 @@ Finances the software. Want to manage the same workload with less logisticians.
 ## Definitions
 * OrderItem: An physical object which should be delivered to a customer. Consists of an Item, a Order and a tour. Has one of the following status: open, shedueld, delivered.
 * Item: Object that can be theoretically delivered to a customer. Item has a space that it uses in the truck.
-* Order: Contains items a customer ad a adress.
-* Tour: Contains several OrderItems, starts and ends at the company. A tour starts when the truck leaves the company and finishes when the truck has finished every delivery, returns to the company and measured its time.
+* Order: Contains items a customer and an adress.
+* Tour: Contains one or more deliveries, starts and ends at the company. A tour starts when the truck leaves the company and finishes when the truck has finished every delivery, returns to the company and measured its time.
 * Truck: Is driven by a driver and makes tour. Contains several OrderItems. A truck has a capacity.
 
 ## System Overview
