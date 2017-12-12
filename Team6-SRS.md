@@ -43,14 +43,14 @@ They receive the deliveries.
 Finances the software. Want to manage the same workload with less logisticians.
 
 ## 1.3 Definitions
-* OrderItem: A physical object which should be delivered to a customer. Consists of an Item, an order and a route. Has one of the following status: open, shedueld, delivered.
-* Item: Object that can be theoretically delivered to a customer. Item has a space that it uses in the truck.
-* Order: Contains items, a customer and an address.
-* Route: Contains orderitems, which then form one or more deliveries. A Route gets started by the driver, and starts at the company. After delivering the last delivery, the route ends at the company and gets stopped. A route measures the time between start and stop.
-* Truck: Is driven by a driver and makes the route. Contains several orderItems. A truck has a capacity.
+* OrderItem: A entry in a order should be delivered to a customer. Consists of an Item and an amount. Has one of the following status: open, shedueld, delivered (finished).
+* Item: Object that can be theoretically delivered to a customer. Item has a space that it uses in the truck and a weight. 
+* Order: Contains one or several order Items, a customer and an address.
+* Route: Contains orderitems, which then form one or more deliveries. A Route gets started by the driver, and starts at the company's deposit. After delivering the last delivery, the route ends at the company and gets stopped. A route measures the time between start and stop.
+* Truck: Is driven by a driver and makes the route. Contains several orderItems. A truck has a size and a weight capacity.
 
 ## 1.4 System Overview
-The System will be a client-server application, the most common browsers as chrome and firefox will act as clients. The application follows a MVC architekture. At least one part of the application will be a responsive webpage to be usable on a mobile device.
+The System will be a client-server application, the most common browsers as chrome and firefox will act as clients. The application follows a MVC architecture. At least one part of the application will be a responsive webpage to be usable on a mobile device.
 
 # 2. Overall description
 
@@ -67,7 +67,7 @@ A user creates sample data for the system.
 A user has acces to the internet and the system is started. 
 * *Scenario:*
 > 1. The user clicks on the button 'create sample data'.
-> 2. The system creates instances of users, addresses, customers, items and trucks. It additionally creates sample orders and sample routes.  
+> 2. The system creates instances of users, addresses, customers, items and trucks according to the Excel file given by the customer. It additionally creates sample orders and sample routes.  
 * *Postcondition:*  
 Instances of users, addresses, customers, items, trucks, orders and routes exist in the system.  
 
@@ -271,7 +271,7 @@ A logistician is logged into the system and is connected to the internet.
 > 2. The user selects a date on which he wants to create routes automatically. 
 > 3. The user clicks 'start'.  
 * *Postcondition:*  
-Routes are automatically generated based on the best options *(trucks, orders, distances)* for the given orders. Orders that are added to the routes change their status to 'SCHEDULED'.  
+Routes are automatically generated based on the best options *(trucks, orders, distances)* for the given orders. Orders that are added to the routes change their status to 'SCHEDULED'.  If the RouteGenerator was not able to find a solution (because for instance there are not enough free trucks), the logitistician is notified and may still create routes manually.
 
  
 
@@ -286,11 +286,11 @@ The driver accesses the application mostly via a mobile device. He executes a ro
 
 ## 3.1 Functional requirements
 ### 3.1.1 Items:
-* The logisticians creates Orders(Task: Create new Order) which consist of a Client and a delivery address and several OrderItems. After an item is created it belongs to the items that should be delivered (has status “open”. OrderItems can only be deleted if they were not delivered yet (if they have status “not delivered”).
+* The logisticians creates Orders (Task: Create new Order) which consist of a Client  and several OrderItems. After an item is created it belongs to the items that should be delivered (has status “open”. OrderItems can only be deleted if they were not delivered yet (if they have status “not delivered”).
 * OrderItems have the status „delivered“, „scheduled“, „open“. After creation the have the status „open“. Once they are assigned to a route they get the status „scheduled“. Depending on whether the trucker is able to deliver the change to „delivered“ or again to „open“.
    
 ### 3.1.2 Driver:
-* A Driver is a user with role 'Driver'. He has only the authentication to acces the overview of all Drivers. On His Profile, he can start a route, and after finishing the route, he can stop it.
+* A Driver is a user with role 'Driver'. He has only the authentication to acces the overview of all Drivers. On his Profile, he can start a route, and after finishing the route, he can stop it.
    
 ### 3.1.3 Creation and administration of Routes:
 * A route is created by the logistician (Task: Create new route). The logistician first selects a Driver from the available drivers and a truck from the available Trucks. Afterwards he selects one or more Orders with the status „OPEN“. The orderitems from the orders which are assigned to a route get the status „SCHEDULED“.
