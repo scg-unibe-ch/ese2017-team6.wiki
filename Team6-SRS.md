@@ -12,7 +12,7 @@ Mauro Kiener
 # 1. Introduction
 
 ## 1.1 Purpose
-We want to have a software system that helps logisticians building tours. Tours consist of items that should be delivered to addresses. The truckers will see their tours on their mobile phones and will mark each item as delivered or not delivered. The system will also keep track of the time each tour has taken.
+We want to have a software system that helps logisticians building routes. Routes consist of items that should be delivered to addresses. The drivers will see their routes on their mobile phones and will mark each item as delivered or not delivered. The system will also keep track of the time each route has taken.
    
 ## 1.2 Stakeholders
 ### 1.2.1 Logisticians 
