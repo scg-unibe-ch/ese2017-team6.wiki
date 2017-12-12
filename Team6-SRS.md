@@ -1,10 +1,10 @@
 # 1. Introduction
 
-## Purpose
+## 1.1 Purpose
 We want to have a software system that helps logisticians building tours. Tours consist of items that should be delivered to addresses. The truckers will see their tours on their mobile phones and will mark each item as delivered or not delivered. The system will also keep track of the time each tour has taken.
    
-## Stakeholders
-### Logisticians 
+## 1.2 Stakeholders
+### 1.2.1 Logisticians 
 **What do they need to do?**   
 They prepare the routes for the truckers. They decide which truck is going to deliver which item. They give the Truckers a list with the items the truckers should deliver and with the address of the customers.
   
@@ -14,7 +14,7 @@ They prepare the routes for the truckers. They decide which truck is going to de
 * They need to prepare routes with a few clicks and give a time estimation.
 * They need to see open deliveries and be able to schedule them.
 
-### Drivers
+### 1.2.2 Drivers
 **What do they need to do?**  
 They deliver articles/items to a customer by driving a truck on a route. 
 
@@ -25,20 +25,20 @@ They deliver articles/items to a customer by driving a truck on a route.
 * They should be able to start and end a route.
 * They should see their current route on a map.
 
-### Customers
+### 1.2.3 Customers
 They receive the deliveries. 
 
-### Management
+### 1.2.4 Management
 Finances the software. Want to manage the same workload with less logisticians.
 
-## Definitions
+## 1.3 Definitions
 * OrderItem: A physical object which should be delivered to a customer. Consists of an Item, an order and a route. Has one of the following status: open, shedueld, delivered.
 * Item: Object that can be theoretically delivered to a customer. Item has a space that it uses in the truck.
 * Order: Contains items, a customer and an address.
 * Route: Contains orderitems, which then form one or more deliveries. A Route gets started by the driver, and starts at the company. After delivering the last delivery, the route ends at the company and gets stopped. A route measures the time between start and stop.
 * Truck: Is driven by a driver and makes the route. Contains several orderItems. A truck has a capacity.
 
-## System Overview
+## 1.4 System Overview
 The System will be a client-server application, the most common browsers as chrome and firefox will act as clients. The application follows a MVC architekture. At least one part of the application will be a responsive webpage to be usable on a mobile device.
 
 # 2. Overall description
@@ -116,53 +116,65 @@ A logistician is logged into the system and has internet connection. The custome
 > 3. The user adds all the items that the customer ordered with the ordered number. 
 > 4. The user submits the order.  
 * *Postcondition:*  
-The order is saved into the system.  
-
-### **2.1.5 Schedule order**
+The order and all the items (orderItems) it contains are saved into the system with the status 'OPEN'.  
+  
+### **2.1.5 Add orders to route**
 * *Actors:*  
 Logisticians  
 * *Description:*  
-A logistician gets a call from a customer and wants to create a new order for this customer.  
+A logistician wants to add   
 * *Precondition:*  
-A logistician is logged into the system and has internet connection. The customer and the items he ordered already exist in the system.  
+A logistician is logged into the system and has internet connection. At least one orderitem in the order has status 'OPEN'.  
 * *Scenario:*
-> 1. The user selects 'Create new order' in the header.
-> 2. The user selects a customer and a delivery date for the order.
-> 3. The user adds all the items that the customer ordered with the ordered number. 
-> 4. The user submits the order.  
+> 1. The user is on the profile-page of the required order.
+> 2. The user selects 'schedule order'.
+> 3. The user sees all the routes which satisfy the needs*(capacity, date)* to add the required order. 
+> 4. The user selects a route.  
+* *Alternative Scenario 1:*  
+> 1. The user is on the profile-page of the required order.
+> 2. The user selects 'schedule order'.
+> 3. The user gets informed that no current route satisfies the needs*(capacity, date)* to add the required order. 
+> 4. The user selects to create a new route.  
+> 5. The user creates a route which satisfies the needs of the order.  
+* *Alternative Scenario 2:*  
+> 1. The user is on the cockpit-page.
+> 2. The user selects 'Add order to Route' in the header.
+> 3. The user selects 'add to route' at the required order. 
+> 4. Continue with 3. in *Scenario* or *Alternative Scenario 1*.  
+* *Alternative Scenario 3:*  
+> 1. The user is on the cockpit-page.
+> 2. The user selects 'add to route' at the required order in the cockpit-page. 
+> 3. Continue with 3. in *Scenario* or *Alternative Scenario 1*.  
 * *Postcondition:*  
-The order is saved into the system.  
+All the orderitems of the order get added to the selected route and their status is set to 'SCHEDULED'.  
+
+
+  
  
 
-
-
-
-
+## 2.2 Actor characteristics
   
-![UseCase](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/delivyZustaende.jpg)
-## Actor characteristics
-  
-### Logistician
+### 2.2.1 Logistician
 Works on a desktop computer, he has an overview of the pending orders, schedules deliveries and assembles routes. He sees the route statistics.
-### Driver
+### 2.2.2 Driver
 The driver accesses the application mostly via a mobile device. He executes a route and sees every delivery and its items. He finishes each delivery on the route by clicking "delivered" or not "delivered/declined" 
 
-# Specific requirements
+# 3. Specific requirements
 
-## Functional requirements
-### Items:
+## 3.1 Functional requirements
+### 3.1.1 Items:
 * The logisticians creates Orders(Task: Create new Order) which consist of a Client and a delivery address and several OrderItems. After an item is created it belongs to the items that should be delivered (has status “open”. OrderItems can only be deleted if they were not delivered yet (if they have status “not delivered”).
 * OrderItems have the status „delivered“, „scheduled“, „open“. After creation the have the status „open“. Once they are assigned to a route they get the status „scheduled“. Depending on whether the trucker is able to deliver the change to „delivered“ or again to „open“.
    
-### Driver:
+### 3.1.2 Driver:
 * A Driver is a user with role 'Driver'. He has only the authentication to acces the overview of all Drivers. On His Profile, he can start a route, and after finishing the route, he can stop it.
    
-### Creation and administration of Routes:
+### 3.1.3 Creation and administration of Routes:
 * A route is created by the logistician (Task: Create new route). The logistician first selects a Driver from the available drivers and a truck from the available Trucks. Afterwards he selects one or more Orders with the status „OPEN“. The orderitems from the orders which are assigned to a route get the status „SCHEDULED“.
 * Routes have three status: „OPEN“, „ON ROUTE“, „FINISHED“. Only routes with the status „OPEN“ can be deleted or manipulated. If a route is deleted all OrderItems in that route will change the status from „scheduled“ to „OPEN“.
 * The logistician can access a list with all routes (Task: Show routes) where he sees the start date, the end-date, the driver, the expected time and the route status. By clicking on a route he can see the items which are in the route. Only routes with the status „OPEN“ can be deleted or manipulated.
    
-### Execution of routes:
+### 3.1.4 Execution of routes:
 * A driver can select to view the route on the map(Task: Show route on map) with the status „OPEN“ and can there start the route. The starting time of the route is registered and the route gets the status „ON ROUTE“.
 * The driver sees on the ongoing route the next delivery that he has to execute. He can press „accept delivery“ or „reject delivery“ for each delivery. Depending on his choice the status of the items change from „scheduled“ to "finished" or back to „open“. In the „open“ case the item shows up again when a logistician is going to create a new route.
 * The Route changes it's status to finished, when the driver finished the route (even if he rejected deliveries).
@@ -171,22 +183,22 @@ The driver accesses the application mostly via a mobile device. He executes a ro
 ![UIManageDrivers](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UImanageTruckers.jpg)
 ![UIDriver](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UIdriver.jpg)
   
-## Nonfunctional requirements
-### Stability and Robustness
+## 3.2 Nonfunctional requirements
+### 3.2.1 Stability and Robustness
 We used TRAVIS CI and Heroku to ensure stability and robustness, it's very useful to test new commits automatically with heroku, failed commits were shown in github and could be fixed easily. Testing the app on heroku shows us additional bugs which couldn't be found on a local instance due changements of the infrastructure, for example, the deployment on heroku was supported by PostGreSQL while the initial development was in MySQL.
-### Security
+### 3.2.2 Security
 It's a application in the open web, a minimal authorization and authentication system should be in place. User have a secure login, all passwords in the database will be encrypted. BCrypt is used for the encryption of the passwords.
-### Plattforms
+### 3.2.3 Plattforms
 The application should run on a server an be accessible from the internet. Some stakeholders might access the application from a mobile device. The application is currently deployed on heroku. https://eseteam6.herokuapp.com
 To ensure a responsive design we used bootstrap for the styling.
-### DataStorage
+### 3.2.4 DataStorage
 The Application is currently configured to use PostGreSQL for deployment and H2 for testing, other databases can be installed easy if they're supported by spring.
-### Maintainability
+### 3.2.5 Maintainability
 For better maintainability the front and the back are completely separated. We used hmtl and thymeleaf to create the front, java and spring to create the back. Due to the MVC configuration it is very easy to create new views or to extend the functionality.
-### Accessibility 
+### 3.2.6 Accessibility 
 The application is designed as a REST webservice, the whole communication between the client and the server is made with http-requests.
 
-# Questions:
+# 4. Questions:
 * Should it be possible to split an order into multiple deliveries? Is possible from our implementation since a route consists of OrderItems and the OrderItems can come from different orders. **Undelivered items will be left open. It's possible to assign the same order to two different routes with different items.**
 * Should it be possible to group multiple orders into one delivery? Is possible from our implementation since a tour consists of OrderItems and the OrderItems can come from different orders. **Yes it's possible. Orders to the same address will be grouped together**
 * How do you find out when a truck is full? Each truck has a capacity. They have small and large trucks. Each item has the same size in a first step. **Truck has weight and size capacity, the items have a weight and a size.**
