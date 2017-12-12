@@ -45,6 +45,8 @@ The System will be a client-server application, the most common browsers as chro
 
 ## 2.1 Use cases
 
+![](https://github.com/scg-unibe-ch/ese2017-team6/blob/docu/delivyZustaende.jpg?raw=true)
+
 ### **2.1.1 Create Sample Data**
 * *Actors:*  
 Logisticians and drivers 
