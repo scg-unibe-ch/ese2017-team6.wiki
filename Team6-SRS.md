@@ -15,7 +15,7 @@ They prepare the routes for the truckers. They decide which truck is going to de
 * They need to see open deliveries and be able to schedule them.
 
 ### Drivers
-**What do they need to do?**
+**What do they need to do?**  
 They deliver articles/items to a customer by driving a truck on a route. 
 
 **What do they except from the system?**
@@ -41,10 +41,43 @@ Finances the software. Want to manage the same workload with less logisticians.
 ## System Overview
 The System will be a client-server application, the most common browsers as chrome and firefox will act as clients. The application follows a MVC architekture. At least one part of the application will be a responsive webpage to be usable on a mobile device.
 
-# Overall description
+# 2. Overall description
 
 ## Use cases
-   
+
+### **Create Sample Data**
+* *Actors:*  
+Logisticians and drivers 
+* *Description:*  
+A user creates sample data for the system. 
+* *Precondition:*  
+A user has acces to the internet and the system is started. 
+* *Scenario:*
+> 1. The user clicks on the button 'create sample data'.
+> 2. The system creates instances of users, addresses, customers, items and trucks. It additionally creates sample orders and sample routes.  
+ 
+
+### **Login**
+* *Actors:*  
+Logisticians and Drivers  
+* *Description:*  
+A logistian or a driver logs himself into the system with his username and password.  
+* *Precondition:*  
+A user has an account in the system. He has internet connection and knows his credentials. No user is logged in at the moment.  
+* *Scenario:*
+> 1. The user types in his username.
+> 2. The user types in his password.
+> 3. The user clicks on the 'login' button.
+> 4. He gets welcomed by the system and depending on which pages he has acces to, he can select further options.  
+* *Alternative Scenario:*
+> 1. The user types in his username.
+> 2. The user types in his password.
+> 3. The user clicks on the 'login' button.
+> 4. The system doesn't find a user with these credentials and won't allow a login. The user remains on the same page and is requested to type in valid inputs.
+
+
+
+  
 ![UseCase](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/delivyZustaende.jpg)
 ## Actor characteristics
   
