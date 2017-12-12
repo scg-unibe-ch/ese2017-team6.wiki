@@ -117,12 +117,27 @@ A logistician is logged into the system and has internet connection. The custome
 > 4. The user submits the order.  
 * *Postcondition:*  
 The order and all the items (orderItems) it contains are saved into the system with the status 'OPEN'.  
-  
-### **2.1.5 Add orders to route**
+
+### **2.1.5 Create new route**
 * *Actors:*  
 Logisticians  
 * *Description:*  
-A logistician wants to add   
+A logistician wants to create a new route.  
+* *Precondition:*  
+A logistician is logged into the system and has internet connection. The customer and the items he ordered already exist in the system.  
+* *Scenario:*
+> 1. The user selects 'Create new order' in the header.
+> 2. The user selects a customer and a delivery date for the order.
+> 3. The user adds all the items that the customer ordered with the ordered number. 
+> 4. The user submits the order.  
+* *Postcondition:*  
+The order and all the items (orderItems) it contains are saved into the system with the status 'OPEN'.    
+  
+### **2.1.6 Add orders to route**
+* *Actors:*  
+Logisticians  
+* *Description:*  
+A logistician wants to add schedule an order an add the order to a route.  
 * *Precondition:*  
 A logistician is logged into the system and has internet connection. At least one orderitem in the order has status 'OPEN'.  
 * *Scenario:*
