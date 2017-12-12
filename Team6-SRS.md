@@ -76,7 +76,19 @@ A user has an account in the system. He has internet connection and knows his cr
 > 3. The user clicks on the 'login' button.
 > 4. The system doesn't find a user with these credentials and won't allow a login. The user remains on the same page and is requested to type in valid inputs.  
 
-### **2.1.3 Create new address**
+### **2.1.3 Cockpit**
+* *Actors:*  
+Logisticians  
+* *Description:*  
+A logistician wants to have an overview.  
+* *Precondition:*  
+A logistician is logged into the system and has internet connection.  
+* *Scenario:*
+> 1. The user clicks on the button 'Cockpit' anywhere in the system.
+> 2. The user sees a page with the urgent orders, non-urgent order, available ressources *(drivers, trucks)* and scheduled routes.  
+  
+ 
+### **2.1.4 Create new address**
 * *Actors:*  
 Logisticians  
 * *Description:*  
@@ -103,7 +115,32 @@ A logistician is logged into the system and has internet connection.
 * *Postcondition:*  
 The address is saved in the system.  
 
-### **2.1.4 Create new order**
+### **2.1.5 Create new customer**
+* *Actors:*  
+Logisticians  
+* *Description:*  
+A logistician wants to create a new customer.  
+* *Precondition:*  
+A logistician is logged into the system and has internet connection.
+* *Scenario:*
+> 1. The user clicks on the 'Administration' button in the header of the page and selects 'Customer'.
+> 2. The user is led to a page where he sees an overview of all customers.
+> 3. The user clicks on the button 'create new customer'.
+> 4. The user types in valid credentials for the new customer and selects a delivery and a domicil address.
+> 5. The user clicks on the 'submit' button.
+
+* *Alternative Scenario:*
+> 1. The user clicks on the 'Administration' button in the header of the page and selects 'Customer'.
+> 2. The user is led to a page where he sees an overview of all customers.
+> 3. The user clicks on the button 'create new customer'.
+> 4. The user types in valid credentials for the new customer, but realizes that there exists no address in the system.
+> 5. The user clicks on the 'create new address' button and performs the task 'Create new Address'.
+> 6. Continue with 1. in *Scenario*.
+
+* *Postcondition:*  
+The address is saved in the system.  
+
+### **2.1.6 Create new order**
 * *Actors:*  
 Logisticians  
 * *Description:*  
@@ -118,22 +155,28 @@ A logistician is logged into the system and has internet connection. The custome
 * *Postcondition:*  
 The order and all the items (orderItems) it contains are saved into the system with the status 'OPEN'.  
 
-### **2.1.5 Create new route**
+### **2.1.7 Create new route**
 * *Actors:*  
 Logisticians  
 * *Description:*  
 A logistician wants to create a new route.  
 * *Precondition:*  
-A logistician is logged into the system and has internet connection. The customer and the items he ordered already exist in the system.  
+A logistician is logged into the system and has internet connection.  
 * *Scenario:*
-> 1. The user selects 'Create new order' in the header.
-> 2. The user selects a customer and a delivery date for the order.
-> 3. The user adds all the items that the customer ordered with the ordered number. 
-> 4. The user submits the order.  
+> 1. The user selects 'Routing' in the header.  
+> 2. The user selects a date for the route, when the route should start.
+> 3. The user clicks on the button 'create new route'.  
+> 4. The user can now choose a driver and a truck for the route. He can only select drivers and truck that are available at the chosen date. 
+> 5. The user submits the route. 
+> 6. The user is led to a page, where he can manage the orders for this route. He can choose the orders that he wants to add to this route. If he wants to remove orderItems he can also do so.  
+> 7. By clicking on 'route' he sees all the information about the route. 
+* *Alternative Scenario 1:*  
+> 1. The user selects 'create new route' in the cockpit.
+> 2. Continue with 4. in *Scenario*.  
 * *Postcondition:*  
-The order and all the items (orderItems) it contains are saved into the system with the status 'OPEN'.    
-  
-### **2.1.6 Add orders to route**
+The route gets saved in the system with the status 'OPEN'.  
+      
+### **2.1.8 Add orders to route**
 * *Actors:*  
 Logisticians  
 * *Description:*  
@@ -163,8 +206,45 @@ A logistician is logged into the system and has internet connection. At least on
 * *Postcondition:*  
 All the orderitems of the order get added to the selected route and their status is set to 'SCHEDULED'.  
 
+### **2.1.9 Start route**
+* *Actors:*  
+Drivers 
+* *Description:*  
+A driver wants to start a route.  
+* *Precondition:*  
+A driver is logged into the system and is connected to the internet.  
+* *Scenario:*
+> 1. The driver is on the profile-page himself.
+> 2. The driver sees all the scheduled routes for him.
+> 3. The driver clicks on 'start route' at the route he wants to start.  
+* *Postcondition:*  
+The status of the route is now switched to 'ON ROUTE'.  
 
-  
+### **2.1.10 Accept/reject delivery**
+* *Actors:*  
+Drivers 
+* *Description:*  
+A driver wants to accept/reject a delivery at a certain address.  
+* *Precondition:*  
+A driver is logged into the system and is connected to the internet. He finds himself on route and at an address where he delivers items.  
+* *Scenario:*
+> 1. The driver sees the route he has to take from the previous delivery to the delivery he wants to accept/reject.  
+> 2. The driver accepts/rejects the delivery by clicking on the respectively buttons.  
+* *Postcondition:*  
+The status of the orderItems at this route is set to 'FINISHED' *(accept)* or back to 'OPEN' *(reject)*.  
+
+### **2.1.11 Stop route**
+* *Actors:*  
+Drivers 
+* *Description:*  
+A driver wants to stop a route.  
+* *Precondition:*  
+A driver is logged into the system and is connected to the internet. He finished all the deliveries.  
+* *Scenario:*
+> 1. The driver is on the page, that signalizes him to drive home.
+> 2. After driving home, the driver clicks on 'finish route'.  
+* *Postcondition:*  
+The status of the route is now switched to 'FINISHED' and is no longer editable.   
  
 
 ## 2.2 Actor characteristics
