@@ -78,9 +78,19 @@ The driver accesses the application mostly via a mobile device. He executes a ro
 ![UIDriver](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UIdriver.jpg)
   
 ## Nonfunctional requirements
-Platform: The application should run on a server an be accessible from the internet. Some stakeholders might access the application from a mobile device. A responsive design might be needed.
-Database and language: MySQL and JAVA
-Security Concerns: Every user should have a secure login, the data should only be accessible when logged in. 
+### Stability and Robustness
+We used TRAVIS CI and Heroku to ensure stability and robustness, it's very useful to test new commits automatically with heroku, failed commits were shown in github and could be fixed easily. Testing the app on heroku shows us additional bugs which couldn't be found on a local instance due changements of the infrastructure, for example, the deployment on heroku was supported by PostGreSQL while the initial development was in MySQL.
+### Security
+It's a application in the open web, a minimal authorization and authentication system should be in place. User have a secure login, all passwords in the database will be encrypted. BCrypt is used for the encryption of the passwords.
+### Plattforms
+The application should run on a server an be accessible from the internet. Some stakeholders might access the application from a mobile device. The application is currently deployed on heroku. https://eseteam6.herokuapp.com
+To ensure a responsive design we used bootstrap for the styling.
+### DataStorage
+The Application is currently configured to use PostGreSQL for deployment and H2 for testing, other databases can be installed easy if they're supported by spring.
+### Maintainability
+For better maintainability the front and the back are completely separated. We used hmtl and thymeleaf to create the front, java and spring to create the back. Due to the MVC configuration it is very easy to create new views or to extend the functionality.
+### Accessibility 
+The application is designed as a REST webservice, the whole communication between the client and the server is made with http-requests.
 
 # Questions:
 * Should it be possible to split an order into multiple deliveries? Is possible from our implementation since a route consists of OrderItems and the OrderItems can come from different orders. **Undelivered items will be left open. It's possible to assign the same order to two different routes with different items.**
