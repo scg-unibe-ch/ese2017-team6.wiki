@@ -302,9 +302,7 @@ The driver accesses the application mostly via a mobile device. He executes a ro
 * The driver sees on the ongoing route the next delivery that he has to execute. He can press „accept delivery“ or „reject delivery“ for each delivery. Depending on his choice the status of the items change from „scheduled“ to "finished" or back to „open“. In the „open“ case the item shows up again when a logistician is going to create a new route.
 * The Route changes it's status to finished, when the driver finished the route (even if he rejected deliveries).
    
-![AddDriver](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UIAddDriver.jpg)
-![UIManageDrivers](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UImanageTruckers.jpg)
-![UIDriver](https://github.com/scg-unibe-ch/ese2017-team6/blob/master/UIdriver.jpg)
+![](https://github.com/scg-unibe-ch/ese2017-team6/blob/docu/UIdriver.jpg?raw=true)
   
 ## 3.2 Nonfunctional requirements
 ### 3.2.1 Stability and Robustness
