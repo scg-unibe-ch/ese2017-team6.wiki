@@ -43,9 +43,9 @@ The System will be a client-server application, the most common browsers as chro
 
 # 2. Overall description
 
-## Use cases
+## 2.1 Use cases
 
-### **Create Sample Data**
+### **2.1.1 Create Sample Data**
 * *Actors:*  
 Logisticians and drivers 
 * *Description:*  
@@ -55,13 +55,14 @@ A user has acces to the internet and the system is started.
 * *Scenario:*
 > 1. The user clicks on the button 'create sample data'.
 > 2. The system creates instances of users, addresses, customers, items and trucks. It additionally creates sample orders and sample routes.  
- 
+* *Postcondition:*  
+Instances of users, addresses, customers, items, trucks, orders and routes exist in the system.  
 
-### **Login**
+### **2.1.2 Login**
 * *Actors:*  
 Logisticians and Drivers  
 * *Description:*  
-A logistian or a driver logs himself into the system with his username and password.  
+A logistician or a driver logs himself into the system with his username and password.  
 * *Precondition:*  
 A user has an account in the system. He has internet connection and knows his credentials. No user is logged in at the moment.  
 * *Scenario:*
@@ -73,7 +74,67 @@ A user has an account in the system. He has internet connection and knows his cr
 > 1. The user types in his username.
 > 2. The user types in his password.
 > 3. The user clicks on the 'login' button.
-> 4. The system doesn't find a user with these credentials and won't allow a login. The user remains on the same page and is requested to type in valid inputs.
+> 4. The system doesn't find a user with these credentials and won't allow a login. The user remains on the same page and is requested to type in valid inputs.  
+
+### **2.1.3 Create new address**
+* *Actors:*  
+Logisticians  
+* *Description:*  
+A logistician wants to create a new address for a customer.  
+* *Precondition:*  
+A logistician is logged into the system and has internet connection.
+* *Scenario:*
+> 1. The user clicks on the 'Administration' button in the header of the page and selects 'Addresses'.
+> 2. The user is led to a page where he sees an overview of all addresses.
+> 3. The user clicks on the button 'create new address'.
+> 4. The user types in valid credentials for the new address.
+> 5. The user clicks on the 'submit' button.
+> 6. The system checks if the address can be found by GoogleMaps and if so, calculates a distance between the newly added address and the already existing addresses in the system. 
+
+* *Alternative Scenario:*
+> 1. The user clicks on the 'Administration' button in the header of the page and selects 'Addresses'.
+> 2. The user is led to a page where he sees an overview of all addresses.
+> 3. The user clicks on the button 'create new address'.
+> 4. The user types in valid credentials for the new address.
+> 5. The user clicks on the 'submit' button.
+> 6. The system can't find the address in GoogleMaps or can't calculate a distance to any of the existing addresses.
+> 7. The user sees his inputs an can now select if he saves the address anyway ('submit anyway'). If that's not the case, he can go back to the overwiev.  
+
+* *Postcondition:*  
+The address is saved in the system.  
+
+### **2.1.4 Create new order**
+* *Actors:*  
+Logisticians  
+* *Description:*  
+A logistician gets a call from a customer and wants to create a new order for this customer.  
+* *Precondition:*  
+A logistician is logged into the system and has internet connection. The customer and the items he ordered already exist in the system.  
+* *Scenario:*
+> 1. The user selects 'Create new order' in the header.
+> 2. The user selects a customer and a delivery date for the order.
+> 3. The user adds all the items that the customer ordered with the ordered number. 
+> 4. The user submits the order.  
+* *Postcondition:*  
+The order is saved into the system.  
+
+### **2.1.5 Schedule order**
+* *Actors:*  
+Logisticians  
+* *Description:*  
+A logistician gets a call from a customer and wants to create a new order for this customer.  
+* *Precondition:*  
+A logistician is logged into the system and has internet connection. The customer and the items he ordered already exist in the system.  
+* *Scenario:*
+> 1. The user selects 'Create new order' in the header.
+> 2. The user selects a customer and a delivery date for the order.
+> 3. The user adds all the items that the customer ordered with the ordered number. 
+> 4. The user submits the order.  
+* *Postcondition:*  
+The order is saved into the system.  
+ 
+
+
 
 
 
