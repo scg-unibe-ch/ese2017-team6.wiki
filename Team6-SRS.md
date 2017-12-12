@@ -82,15 +82,13 @@ Platform: The application should run on a server an be accessible from the inter
 Database and language: MySQL and JAVA
 Security Concerns: Every user should have a secure login, the data should only be accessible when logged in. 
 
-# Open Questions:
-* Should it be possible to split an order into multiple deliveries? Is possible from our implementation since a tour consists of OrderItems and the OrderItems can come from different orders.
-* Should it be possible to group multiple orders into one delivery? Is possible from our implementation since a tour consists of OrderItems and the OrderItems can come from different orders.
-* We do not need an inventory in the first place.
-* How do you find out when a truck is full? Each truck has a capacity. They have small and large trucks. Each item has the same size in a first step.
-* How do you load the truck, are the items stacked or free accessible? free accessible, we do not have to take this into account. 
-* Do you need to know the order history of a customer? Do you need a customer relationship plugin? Maybe the customer could get an e-mail or SMS when a OrderItem is going to be delivered.
-* Should the driver see the delivery address on his user interface? 
-* How do you create your orders? How does a order look like? Who creates them? They consist of large machines. They come in in different ways like Fax, e-mail, Phone. We can assume the logistician translates them into the System.
-* How should the software be able to propose tours: Is it enough if we store the adresses in the first place?
-* Who is person who monitors the tours?
-* Does the driver need a offline capability? Not needed. Homepage is enough.
+# Questions:
+* Should it be possible to split an order into multiple deliveries? Is possible from our implementation since a route consists of OrderItems and the OrderItems can come from different orders. **Undelivered items will be left open. It's possible to assign the same order to two different routes with different items.**
+* Should it be possible to group multiple orders into one delivery? Is possible from our implementation since a tour consists of OrderItems and the OrderItems can come from different orders. **Yes it's possible. Orders to the same address will be grouped together**
+* How do you find out when a truck is full? Each truck has a capacity. They have small and large trucks. Each item has the same size in a first step. **Truck has weight and size capacity, the items have a weight and a size.**
+* How do you load the truck, are the items stacked or free accessible? free accessible, we do not have to take this into account. **loading order was not taken into account.**
+* Do you need to know the order history of a customer? Do you need a customer relationship plugin? Maybe the customer could get an e-mail or SMS when a OrderItem is going to be delivered. **not yet needed, not yet implemented.**
+* Should the driver see the delivery address on his user interface? **yes, it's implemented.**
+* How do you create your orders? How does a order look like? Who creates them? They consist of large machines. They come in in different ways like Fax, e-mail, Phone. **We can assume the logistician translates them into the System.**
+* How should the software be able to propose tours: Is it enough if we store the adresses in the first place? **automatic route generation implemented as additional feature. Distance between addresses is calculated by googleMaps**
+* Does the driver need a offline capability? **Not needed. Homepage is enough.**
