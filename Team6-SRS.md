@@ -1,3 +1,14 @@
+# Software requirements specification  
+
+Einführung in Software Engineering 2017  
+Universität Bern  
+ 
+**Team 6**  
+Alvaro Lahiguera  
+Nathalie Froidevaux  
+Dominic Schweizer  
+Mauro Kiener  
+
 # 1. Introduction
 
 ## 1.1 Purpose
