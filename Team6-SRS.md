@@ -244,7 +244,22 @@ A driver is logged into the system and is connected to the internet. He finished
 > 1. The driver is on the page, that signalizes him to drive home.
 > 2. After driving home, the driver clicks on 'finish route'.  
 * *Postcondition:*  
-The status of the route is now switched to 'FINISHED' and is no longer editable.   
+The status of the route is now switched to 'FINISHED' and is no longer editable.  
+
+### **2.1.12 Automatic route generation**
+* *Actors:*  
+Logistician
+* *Description:*  
+A logistician wants to create routes for all the orders at a given date.  
+* *Precondition:*  
+A logistician is logged into the system and is connected to the internet.  
+* *Scenario:*
+> 1. The user clicks on the button 'Create routes automatically'.  
+> 2. The user selects a date on which he wants to create routes automatically. 
+> 3. The user clicks 'start'.  
+* *Postcondition:*  
+Routes are automatically generated based on the best options *(trucks, orders, distances)* for the given orders. Orders that are added to the routes change their status to 'SCHEDULED'.  
+
  
 
 ## 2.2 Actor characteristics
